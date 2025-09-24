@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+
+<html lang="es">
+
+	<head>
+		<meta charset="UTF-8">
+		<title>WEB</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+		<style type="text/css">
+			
+			body {
+				color:white;
+				text-shadow:2px 2px 6px orange;
+				background-color:black;
+			}
+			
+			
+			h1 {
+				font-size:45px;
+			}
+			
+			
+			div.contenedor-grid {
+				width:400px;
+				height:auto;
+
+				border:none;
+				border-radius:30px;
+				
+				box-shadow:0px 0px 8px red;
+				
+				margin:50px;
+				padding:80px;
+				
+				display:grid;
+				grid-template-columns: repeat(2, 100px);				
+				gap:100px;				
+				justify-content:center;
+				align-items:center;				
+			}
+			
+			
+			div.contenedor-grid .bandera {
+				width:100px;
+				height:100px;
+				
+				color:darkred;
+				font-size:50px;
+				font-weight:bold;
+				border:none;
+				border-radius:5px;				
+				box-shadow:3px 3px 10px yellow;
+				
+				padding:5px;
+				
+				display:flex;
+				justify-content:center;
+				align-items:center;				
+			}
+
+
+			div.contenedor-grid .bandera:hover {
+				transform:scale(1.3);
+				transition:0.5s;
+			}
+
+
+			img {
+				width:95%;
+				border-radius:3px;
+			}
+
+		</style>
+
+
+		<script type="text/javascript">
+			
+			// https://www.w3schools.com/js/js_maps.asp
+		
+			const lugares =	new Map(
+										[
+											["japon", 	"https://tipsparatuviaje.com/paisajes-de-japon"],
+											["escocia", "https://escociatours.com/que-ver-y-que-hacer-en-escocia-los-10-mejores-lugares"],
+									  		["canada", 	"https://vetturinos.com/10-maravillas-naturales-de-canada"],
+									  		["ecuador", "https://www.istockphoto.com/es/fotos/paisajes-del-ecuador"]
+										]
+									);
+		
+		
+			function f_visitar(lugar) {
+				
+				//alert("VISITAR ... " + lugar + "\n\n" + lugares.get(lugar));
+				
+				
+				// https://www.w3schools.com/jsref/met_win_open.asp
+				
+				window.open(lugares.get(lugar), "_self")
+				
+			}
+		
+		</script>
+
+	</head>
+
+
+	<body>
+
+		<div align="center">
+		
+			<h1> PAISAJES DEL MUNDO </h1>
+
+			<!--
+			
+				PAISAJES:
+
+					JAPÓN:
+						https://tipsparatuviaje.com/paisajes-de-japon
+
+					ESCOCIA:
+						https://escociatours.com/que-ver-y-que-hacer-en-escocia-los-10-mejores-lugares
+			
+					CANADA:
+						https://vetturinos.com/10-maravillas-naturales-de-canada
+						
+					ECUADOR: 
+						https://www.istockphoto.com/es/fotos/paisajes-del-ecuador
+					
+			 -->
+
+			<div class="contenedor-grid">
+				
+				<div class="bandera">
+					<img id="japon" src="imagenes/japon.png"
+						onclick="f_visitar(this.id);">
+				</div>
+				
+				<div class="bandera">
+					<img id="escocia" src="imagenes/escocia.png"
+						onclick="f_visitar(this.id);">
+				</div>
+				
+				<div class="bandera">
+					<img id="canada" src="imagenes/canada.png"
+						onclick="f_visitar(this.id);">
+				</div>
+				
+				<div class="bandera">
+					<img id="ecuador" src="imagenes/ecuador.png"
+						onclick="f_visitar(this.id);">
+				</div>
+				
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
